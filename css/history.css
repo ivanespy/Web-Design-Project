@@ -3,12 +3,6 @@
     position: relative;
 }
 
-/* removes margins from list items to make timeline look good on hover*/
-.timeline li {
-    margin-top: -.4rem;
-    margin-bottom: -.4rem;
-}
-
 /* vertical line drawn with generated content */
 .timeline::before {
     content: "";

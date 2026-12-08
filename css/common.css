@@ -338,6 +338,15 @@ a:active {
     background-color: var(--color-carbon);
 }
 
+/* removes uppermost and lowermostmargins from the top and bottom
+list items respectively to make them look good on hover */
+.nav-list li:first-child{
+    margin-top: -.4rem;
+}
+.nav-list li:last-child {
+    margin-bottom: -.4rem;
+}
+
 /* Small screens without JS: the menu is a scrollable second row */
 .no-js .main-nav {
     width: 100%;

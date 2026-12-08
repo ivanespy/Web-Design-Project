@@ -1,7 +1,12 @@
 /* ---------- Timeline inside the local navigation ---------- */
 .timeline {
     position: relative;
-    
+}
+
+/* removes margins from list items to make timeline look good on hover*/
+.timeline li {
+    margin-top: -.4rem;
+    margin-bottom: -.4rem;
 }
 
 /* vertical line drawn with generated content */
@@ -10,7 +15,7 @@
     position: absolute;
     top: 0rem;
     bottom: 2.5rem;
-    left: 1.6rem;
+    left: 1.62rem;
     width: 2px;
     background-color: var(--color-alabaster);
     z-index: 1;                       /* behind the links */

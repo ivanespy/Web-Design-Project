@@ -4,7 +4,7 @@ A tourist guide website about Zaragoza (Spain), made for the Web Design (ITWe) c
 
 **Authors:** Javier Villanueva & Ivan Espiau
 
-**GitHub:** https://github.com/Jajajavi2203/web-design-project
+**GitHub:** https://github.com/ivanespy/Web-Design-Project
 
 ## How to open the site
 

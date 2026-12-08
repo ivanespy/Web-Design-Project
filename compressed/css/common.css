@@ -1,0 +1,944 @@
+/* ---------------------------------------------------------------------
+    1. Variables (CSS custom properties)
+   --------------------------------------------------------------------- */
+:root {
+    /* palette */
+    --color-snow: #fff9fb;           /* page background */
+    --color-alabaster: #d3d4d9;      /* quiet bands, lines */
+    --color-blue: #4b88a2;           /* the Ebro – decoration, large text */
+    --color-blue-deep: #336f88;      /* blue bands that carry body text */
+    --color-red: #bb0a21;            /* brick red – Aragón */
+    --color-red-dark: #8f0718;
+    --color-carbon: #252627;         /* text, outlines, footer */
+
+    /* roles */
+    --color-link: #285a70;           /* 7:1 on snow, 5:1 on alabaster */
+    --color-bg: var(--color-snow);
+    --color-surface: #ffffff;
+    --color-text: var(--color-carbon);
+    --color-muted: #4e5058;
+
+    /* one variable family, two widths (custom font via Google Fonts) */
+    --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --font-heading: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    --wide: 125%;                    /* font-stretch for display type */
+
+    --header-h: 3.75rem;             /* height of the fixed header */
+    --max-width: 76rem;
+    --space: 1rem;
+    --line: 2px;                     /* every outline on the site */
+}
+
+/* Without JavaScript the mobile menu is shown as a second row in the
+   header, so the header is taller (see js/main.js). */
+html.no-js {
+    --header-h: 6.5rem;
+}
+
+
+/* ---------------------------------------------------------------------
+    2. Base
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;          /* padding + border inside width */
+}
+
+html {
+    /* anchor targets must not hide under the fixed header */
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0 0 0.5em;
+    font-family: var(--font-heading);
+    font-stretch: var(--wide);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--color-carbon);
+}
+
+h1 {
+    font-size: clamp(2.4rem, 8vw, 4.75rem);
+    letter-spacing: -0.03em;
+}
+
+h2 {
+    margin-top: 1.75em;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+h3 {
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+}
+
+h4 {
+    font-size: 1.05rem;
+}
+
+p,
+ul,
+ol,
+dl,
+table,
+figure,
+address {
+    margin: 0 0 1rem;
+}
+
+address {
+    font-style: normal;
+}
+
+strong {
+    font-weight: 700;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Link states in LVHA order */
+a:link {
+    color: var(--color-link);
+}
+
+a:visited {
+    color: #5a3f73;
+}
+
+a:hover {
+    color: var(--color-red);
+}
+
+a:focus,
+button:focus,
+summary:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+}
+
+a:active {
+    color: var(--color-red-dark);
+}
+
+::selection {
+    color: var(--color-snow);
+    background-color: var(--color-red);
+}
+
+
+/* ---------------------------------------------------------------------
+    3. Helpers
+   --------------------------------------------------------------------- */
+
+/* Hidden on screen, still read by screen readers */
+.sr-only {
+    position: absolute;
+    top: -500px;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* The skip link becomes visible when it gets keyboard focus */
+.sr-only:focus {
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 200;
+    width: auto;
+    height: auto;
+    padding: 0.5rem 1rem;
+    color: var(--color-snow);
+    background-color: var(--color-red);
+}
+
+/* Centered content with a flexible width */
+.wrapper {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space);
+}
+
+.note {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+
+/* ---------------------------------------------------------------------
+    4. Header & menu
+   --------------------------------------------------------------------- */
+.site-header {
+    position: fixed;                 /* fixed header */
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    height: var(--header-h);
+    background-color: var(--color-snow);
+    border-bottom: var(--line) solid var(--color-carbon);
+}
+
+.header-inner {
+    display: flex;                   /* local layout → flexbox */
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+/* Logo: the name set wide in a brick-red block */
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo:link,
+.logo:visited {
+    color: var(--color-snow);
+}
+
+.logo span {
+    display: block;
+    padding: 0.4rem 0.6rem 0.35rem;
+    font-family: var(--font-heading);
+    font-stretch: var(--wide);
+    font-size: 1.15rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    background-color: var(--color-red);
+}
+
+.logo small {
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--font-body);
+    font-stretch: 100%;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    opacity: 0.85;
+}
+
+.logo:hover span {
+    background-color: var(--color-carbon);
+}
+
+/* Menu button – only shown when JavaScript runs */
+.menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.85rem;
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-carbon);
+    background-color: transparent;
+    border: var(--line) solid var(--color-carbon);
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.menu-toggle[aria-expanded="true"] {
+    color: var(--color-snow);
+    background-color: var(--color-carbon);
+}
+
+.js .menu-toggle {
+    display: flex;
+}
+
+/* three-line "hamburger" icon: the span is the middle bar,
+   ::before and ::after are the top and bottom bars */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+    display: block;
+    width: 1.1rem;
+    height: 2px;
+    background-color: var(--color-carbon);
+}
+
+/* open menu: light bars on the dark button */
+.menu-toggle[aria-expanded="true"] .menu-icon,
+.menu-toggle[aria-expanded="true"] .menu-icon::before,
+.menu-toggle[aria-expanded="true"] .menu-icon::after {
+    background-color: var(--color-snow);
+}
+
+.menu-icon {
+    position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.menu-icon::before {
+    top: -6px;
+}
+
+.menu-icon::after {
+    top: 6px;
+}
+
+.menu {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.menu a:link,
+.menu a:visited {
+    color: var(--color-carbon);
+}
+
+.menu a:hover {
+    color: var(--color-red);
+}
+
+/* current page – attribute selector instead of an extra class */
+.menu a[aria-current="page"] {
+    color: var(--color-snow);
+    background-color: var(--color-carbon);
+}
+
+/* Small screens without JS: the menu is a scrollable second row */
+.no-js .main-nav {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.no-js .menu a {
+    white-space: nowrap;
+}
+
+/* Small screens with JS: the menu is a drop-down panel */
+.js .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-snow);
+    border-bottom: var(--line) solid var(--color-carbon);
+}
+
+.js .main-nav.open {
+    display: block;
+}
+
+.js .menu {
+    flex-direction: column;
+}
+
+.js .menu li + li {
+    border-top: 1px solid var(--color-alabaster);
+}
+
+.js .menu a {
+    padding: 0.9rem var(--space);
+    font-stretch: var(--wide);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+
+/* ---------------------------------------------------------------------
+    5. Layout (CSS Grid with named areas)
+   --------------------------------------------------------------------- */
+/* Default: 1 column. Wider screens: see section 8. */
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "local"
+        "content"
+        "sidebar";
+    gap: 2rem;
+}
+
+/* variants: only list the areas the page really has (an empty area
+   would still add a gap) */
+.layout.layout-nav {
+    grid-template-areas:
+        "local"
+        "content";
+}
+
+.layout.layout-aside {
+    grid-template-areas:
+        "content"
+        "sidebar";
+}
+
+.local-nav {
+    grid-area: local;
+}
+
+.content {
+    grid-area: content;
+}
+
+.sidebar {
+    grid-area: sidebar;
+}
+
+.content > section:first-child > h2:first-child {
+    margin-top: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+    6. Components
+   --------------------------------------------------------------------- */
+
+/* 6.1 Page header: a full-width blue band at the top of every sub-page.
+   The header itself is full width (it is not inside .wrapper); the
+   .wrapper inside it centres the text, like the home page sections. */
+.page-header {
+    margin: var(--header-h) 0 2.5rem;  /* top: room for the fixed header */
+    padding: 2.75rem 0 2.25rem;
+    color: var(--color-snow);
+    background-color: var(--color-blue-deep);
+}
+
+.page-header h1 {
+    max-width: 18ch;
+    margin-bottom: 0.9rem;
+    color: var(--color-snow);
+}
+
+.lead {
+    max-width: 40rem;
+    margin-bottom: 0;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+}
+
+.page-header .lead {
+    color: var(--color-snow);
+}
+
+/* 6.2 Local navigation ("On this page") */
+.local-nav details {
+    background-color: var(--color-surface);
+    border: var(--line) solid var(--color-carbon);
+}
+
+.local-nav summary {
+    padding: 0.7rem var(--space);
+    font-stretch: var(--wide);
+    font-weight: 800;
+    color: var(--color-snow);
+    background-color: var(--color-carbon);
+    cursor: pointer;
+}
+
+.local-nav ul {
+    margin: 0;
+    padding: 0.4rem 0;
+    list-style: none;
+}
+
+.local-nav li a {
+    display: block;
+    padding: 0.45rem var(--space);
+    font-weight: 500;
+    text-decoration: none;
+    border-left: 4px solid transparent;
+}
+
+.local-nav li a:link,
+.local-nav li a:visited {
+    color: var(--color-carbon);
+}
+
+.local-nav li a:hover {
+    color: var(--color-red);
+    background-color: var(--color-snow);
+    border-left-color: var(--color-red);
+}
+
+/* 6.3 Buttons (links that look like buttons)
+   .button:link is needed – it is more specific than a:link */
+.button,
+.button:link,
+.button:visited {
+    display: inline-block;
+    padding: 0.85rem 1.4rem;
+    font: inherit;
+    font-stretch: 112%;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-snow);
+    text-decoration: none;
+    background-color: var(--color-red);
+    border: var(--line) solid var(--color-red);
+    border-radius: 0;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.button:hover {
+    color: var(--color-snow);
+    background-color: var(--color-carbon);
+    border-color: var(--color-carbon);
+}
+
+.button.light,
+.button.light:visited {
+    color: var(--color-carbon);
+    background-color: var(--color-snow);
+    border-color: var(--color-snow);
+}
+
+.button.light:hover {
+    color: var(--color-snow);
+    background-color: transparent;
+    border-color: var(--color-snow);
+}
+
+/* 6.4 Cards in a responsive grid without media queries */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: var(--line) solid var(--color-carbon);
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: var(--line) solid var(--color-carbon);
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.1rem 1.1rem 1.25rem;
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    font-size: 0.975rem;
+}
+
+/* key–value facts inside a card (address, hours, price) */
+.card dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 0.9rem;
+    padding-top: 0.75rem;
+    font-size: 0.9rem;
+    border-top: 1px solid var(--color-alabaster);
+}
+
+.card dt {
+    font-weight: 700;
+    color: var(--color-muted);
+}
+
+.card dd {
+    margin: 0;
+}
+
+.card .more {
+    margin-top: auto;                /* pushes the link to the card bottom */
+    margin-bottom: 0;
+    font-weight: 700;
+}
+
+/* 6.5 Sidebar boxes */
+.box {
+    margin-bottom: 1.5rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+    background-color: var(--color-alabaster);
+    border-top: 6px solid var(--color-blue);
+}
+
+.box h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+.box ul {
+    padding-left: 1.2rem;
+}
+
+.box > :last-child {
+    margin-bottom: 0;
+}
+
+/* highlighted message, e.g. emergency numbers */
+.callout {
+    margin-bottom: 1.5rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+    color: var(--color-snow);
+    background-color: var(--color-red);
+}
+
+.callout h2,
+.callout h3 {
+    margin-top: 0;
+    color: var(--color-snow);
+}
+
+.callout a:link,
+.callout a:visited {
+    color: var(--color-snow);
+}
+
+.callout > :last-child {
+    margin-bottom: 0;
+}
+
+/* 6.6 Figures */
+figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+/* wide banner image at the top of a detail page */
+.banner img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+}
+
+/* 6.7 Data tables (tabular data only – never for layout!) */
+.table-scroll {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+}
+
+.info-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+    border: var(--line) solid var(--color-carbon);
+}
+
+.info-table caption {
+    padding-bottom: 0.5rem;
+    font-stretch: var(--wide);
+    font-weight: 800;
+    text-align: left;
+}
+
+.info-table th,
+.info-table td {
+    padding: 0.65rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-alabaster);
+}
+
+.info-table thead th {
+    color: var(--color-snow);
+    background-color: var(--color-carbon);
+}
+
+.info-table tbody tr:nth-child(even) {
+    background-color: var(--color-snow);
+}
+
+/* 6.8 Definition lists as key–value pairs */
+.info-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+}
+
+.info-list dt {
+    font-weight: 700;
+    color: var(--color-carbon);
+}
+
+.info-list dd {
+    margin: 0 0 0.75rem;
+}
+
+/* 6.9 Small labels: a framed word, like a stamp */
+.tag {
+    display: inline-block;
+    padding: 0.05rem 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-carbon);
+    border: 1.5px solid var(--color-carbon);
+}
+
+/* 6.10 Embedded map */
+.map {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0.5rem;
+    border: var(--line) solid var(--color-carbon);
+}
+
+
+/* ---------------------------------------------------------------------
+    7. Footer
+   --------------------------------------------------------------------- */
+.site-footer {
+    margin-top: 3rem;
+    color: var(--color-alabaster);
+    background-color: var(--color-carbon);
+}
+
+.footer-grid {
+    display: flex;                   /* local layout → flexbox */
+    flex-wrap: wrap;
+    gap: 2rem 3rem;
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+}
+
+.footer-grid > section {
+    flex: 1 1 13rem;
+}
+
+/* the first column (about the guide) gets more room */
+.footer-grid > section:first-child {
+    flex-basis: 20rem;
+}
+
+.site-footer h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+    color: var(--color-snow);
+}
+
+.footer-grid > section:first-child h2 {
+    display: inline-block;
+    padding: 0.4rem 0.6rem 0.35rem;
+    font-size: 1.4rem;
+    font-weight: 900;
+    background-color: var(--color-red);
+}
+
+.site-footer ul {
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer li {
+    margin-bottom: 0.35rem;
+}
+
+.site-footer a:link,
+.site-footer a:visited {
+    color: var(--color-snow);
+}
+
+.site-footer a:hover {
+    color: var(--color-blue);
+}
+
+.footer-bottom {
+    padding: 1.1rem 0;
+    font-size: 0.85rem;
+    color: #b4b6bd;
+    border-top: 1px solid #45474b;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+    8. Media queries (breakpoints)
+   --------------------------------------------------------------------- */
+
+/* ≥ 768 px – tablets: horizontal menu, 2 columns */
+@media only screen and (min-width: 768px) {
+    :root,
+    html.no-js {
+        --header-h: 4.5rem;
+    }
+
+    .logo span {
+        font-size: 1.35rem;
+    }
+
+    .header-inner {
+        flex-wrap: nowrap;
+    }
+
+    .js .menu-toggle {
+        display: none;
+    }
+
+    .main-nav,
+    .no-js .main-nav,
+    .js .main-nav {
+        display: block;
+        position: static;
+        width: auto;
+        overflow: visible;
+        background: none;
+        border: 0;
+    }
+
+    .menu,
+    .js .menu {
+        flex-direction: row;
+        gap: 0.15rem;
+    }
+
+    .js .menu li + li {
+        border-top: 0;
+    }
+
+    .menu a,
+    .js .menu a {
+        padding: 0.45rem 0.65rem;
+        font-stretch: 100%;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .page-header {
+        padding: 4rem 0 3.25rem;
+    }
+
+    /* page layouts */
+    .layout {
+        grid-template-columns: 14rem minmax(0, 1fr);
+        grid-template-areas:
+            "local content"
+            "local sidebar";
+        gap: 2.5rem;
+    }
+
+    /* variant without sidebar: local nav + content */
+    .layout.layout-nav {
+        grid-template-areas: "local content";
+    }
+
+    /* variant without local nav: stays 1 column until 992 px */
+    .layout.layout-aside {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "content"
+            "sidebar";
+    }
+
+    .local-nav details {
+        position: sticky;            /* stays visible while scrolling */
+        top: calc(var(--header-h) + 1rem);
+    }
+
+    .local-nav summary {
+        cursor: default;
+        list-style: none;            /* hides the triangle marker */
+    }
+
+    .info-list {
+        grid-template-columns: 11rem minmax(0, 1fr);
+    }
+
+    .info-list dd {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* ≥ 992 px – content + sidebar pages get their two columns */
+@media only screen and (min-width: 992px) {
+    .layout.layout-aside {
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        grid-template-areas: "content sidebar";
+    }
+
+    .menu a,
+    .js .menu a {
+        padding: 0.45rem 0.85rem;
+    }
+}
+
+/* ≥ 1200 px – desktops: 3 columns where there is an aside */
+@media only screen and (min-width: 1200px) {
+    .layout {
+        grid-template-columns: 14rem minmax(0, 1fr) 18rem;
+        grid-template-areas: "local content sidebar";
+    }
+
+    /* the two-column variants keep their own columns */
+    .layout.layout-nav {
+        grid-template-columns: 14rem minmax(0, 1fr);
+    }
+
+    .layout.layout-aside {
+        grid-template-columns: minmax(0, 1fr) 20rem;
+    }
+
+    /* (the local nav keeps stretching to full height so that its
+       sticky box can travel down with the page) */
+    .sidebar {
+        align-self: start;
+    }
+}
+
+/* Respect users who prefer less animation. Same selectors as
+   the rule that adds the transition, so this later rule wins. */
+@media (prefers-reduced-motion: reduce) {
+    .button,
+    .button:link,
+    .button:visited {
+        transition: none;
+    }
+}

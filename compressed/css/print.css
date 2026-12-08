@@ -1,0 +1,76 @@
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11pt;
+    color: #000000;
+    background: #ffffff;
+}
+
+/* hide navigation and interactive parts */
+.site-header,
+.local-nav,
+.menu-toggle,
+.filter,
+.hero-actions,
+.contact-form,
+.map,
+.site-footer .footer-grid {
+    display: none;
+}
+
+/* no blue band and no gap for the (hidden) fixed header */
+.page-header {
+    margin-top: 0;
+    padding: 0;
+    color: #000000;
+    background: none;
+}
+
+.page-header .lead {
+    color: #000000;
+}
+
+/* the multi-column layout becomes one column */
+.layout,
+.layout.layout-nav,
+.layout.layout-aside {
+    display: block;
+}
+
+.hero {
+    min-height: 0;
+    padding: 0;
+    color: #000000;
+    background: none;
+}
+
+.hero h1,
+h1,
+h2,
+h3 {
+    color: #000000;
+    text-shadow: none;
+}
+
+a:link,
+a:visited {
+    color: #000000;
+}
+
+/* print the address of links inside the content */
+.content p a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+}
+
+.card,
+.event,
+figure,
+.box,
+.info-table tr {
+    break-inside: avoid;
+}
+
+.site-footer {
+    color: #000000;
+    background: none;
+}

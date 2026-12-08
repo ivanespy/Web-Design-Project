@@ -1,0 +1,16 @@
+/* Two background layers (multiple backgrounds), top first:
+   1. dark gradient – keeps the white text readable
+   2. the photo */
+.hero {
+    background-image:
+        linear-gradient(to bottom, rgba(37, 38, 39, 0) 35%, rgba(37, 38, 39, 0.82)),
+        url("../img/hero/zaragoza-hero.jpg");
+    background-size: cover;          /* fill the hero, cut what does not fit */
+
+    /* Which part is kept when the photo is cut (background-position):
+       - top: on wide screens the photo is cut at the bottom only, so the
+         towers of El Pilar are never cut off;
+       - 35%: on narrow screens (phones) the photo is cut at the sides,
+         and El Pilar (left of centre in the photo) stays in the middle. */
+    background-position: 35% top;
+}

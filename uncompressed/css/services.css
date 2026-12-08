@@ -1,0 +1,16 @@
+/* typical dishes: a simple two-column definition list */
+.dishes dt {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+}
+
+.dishes dd {
+    color: var(--color-muted);
+}
+
+/* Eat & drink has a single card: one column of at most 20rem, so the
+   card keeps a card size instead of stretching across the whole row
+   (minmax) */
+#eat .card-grid {
+    grid-template-columns: minmax(0, 20rem);
+}

@@ -1,6 +1,7 @@
 /* ---------- Timeline inside the local navigation ---------- */
 .timeline {
     position: relative;
+    
 }
 
 /* vertical line drawn with generated content */
@@ -9,9 +10,10 @@
     position: absolute;
     top: 0.5rem;
     bottom: 1rem;
-    left: 1.4rem;
+    left: 1.6rem;
     width: 2px;
     background-color: var(--color-alabaster);
+    z-index: 1;                       /* behind the links */
 }
 
 .timeline li a {
@@ -30,6 +32,7 @@
     background-color: var(--color-surface);
     border: 2px solid var(--color-red);
     transform: rotate(45deg);
+    z-index: 2;                       /* behind the links */
 }
 
 .timeline li a:hover::before {

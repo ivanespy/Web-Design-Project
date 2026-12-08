@@ -704,6 +704,7 @@ figcaption {
 .info-list dt {
     font-weight: 700;
     color: var(--color-carbon);
+    align-content: center;
 }
 
 .info-list dd {

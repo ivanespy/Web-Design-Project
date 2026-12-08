@@ -8,11 +8,11 @@
     background-repeat: no-repeat;
 }
 
-.transport-list .tram  { background-image: url("../img/icons/tram.svg"); align-content: center; }
-.transport-list .bus   { background-image: url("../img/icons/bus.svg"); align-content: center; }
-.transport-list .bike  { background-image: url("../img/icons/bike.svg"); align-content: center; }
-.transport-list .train { background-image: url("../img/icons/train.svg"); align-content: center; }
-.transport-list .plane { background-image: url("../img/icons/plane.svg"); align-content: center; }
+.transport-list .tram  { background-image: url("../img/icons/tram.svg"); }
+.transport-list .bus   { background-image: url("../img/icons/bus.svg"); }
+.transport-list .bike  { background-image: url("../img/icons/bike.svg"); }
+.transport-list .train { background-image: url("../img/icons/train.svg"); }
+.transport-list .plane { background-image: url("../img/icons/plane.svg"); }
 
 /* typical dishes: a simple two-column definition list */
 .dishes dt {

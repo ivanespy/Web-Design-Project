@@ -8,8 +8,8 @@
 .timeline::before {
     content: "";
     position: absolute;
-    top: 0.5rem;
-    bottom: 1rem;
+    top: 0rem;
+    bottom: 2.5rem;
     left: 1.6rem;
     width: 2px;
     background-color: var(--color-alabaster);
